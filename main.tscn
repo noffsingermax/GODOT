@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://d2jat5e141ib6"]
+
+[ext_resource type="PackedScene" uid="uid://c67ey8y4n8ls1" path="res://player.tscn" id="1_ek7rr"]
+[ext_resource type="PackedScene" uid="uid://2ql53yk7ggd4" path="res://canvas_layer.tscn" id="3_tdo68"]
+[ext_resource type="PackedScene" uid="uid://2cbmxkgqik4y" path="res://test_level.tscn" id="4_031fr"]
+[ext_resource type="PackedScene" uid="uid://b3odvpf5bp0kr" path="res://Enemy2.tscn" id="4_vy5w7"]
+
+[node name="main" type="Node3D"]
+
+[node name="player" parent="." instance=ExtResource("1_ek7rr")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 5.28098, -16.5489, 2.56565)
+
+[node name="CanvasLayer" parent="." instance=ExtResource("3_tdo68")]
+
+[node name="TestLevel" parent="." instance=ExtResource("4_031fr")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -23.4223, 0)
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("4_vy5w7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -9, 61)
+
+[node name="CharacterBody3D2" parent="." instance=ExtResource("4_vy5w7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.742, 2.95132, -161.563)

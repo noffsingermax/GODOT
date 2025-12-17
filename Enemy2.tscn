@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://b3odvpf5bp0kr"]
+
+[ext_resource type="Script" path="res://enemy_2.gd" id="1_7s2v2"]
+[ext_resource type="Texture2D" uid="uid://btiajmisfyi03" path="res://New Piskel.png" id="1_s1y83"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w17u4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tp4fg"]
+albedo_color = Color(1, 0.0431373, 1, 1)
+albedo_texture = ExtResource("1_s1y83")
+uv1_scale = Vector3(4, 4, 4)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_i4vhu"]
+material = SubResource("StandardMaterial3D_tp4fg")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_thmjo"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_7s2v2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_w17u4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_i4vhu")
+
+[node name="Enemybox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemybox"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.03898, 0, 0)
+shape = SubResource("CapsuleShape3D_thmjo")

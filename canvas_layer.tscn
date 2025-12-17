@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://2ql53yk7ggd4"]
+
+[ext_resource type="Script" path="res://canvas_layer.gd" id="1_dmhgk"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_dmhgk")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = -1
+anchor_right = 0.026
+offset_left = 77.0
+offset_top = 82.0
+offset_right = 177.048
+offset_bottom = 170.0

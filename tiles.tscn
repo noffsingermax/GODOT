@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://0sk5oks67twr"]
+
+[ext_resource type="Texture2D" uid="uid://btiajmisfyi03" path="res://New Piskel.png" id="1_5i6qj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s1s6i"]
+albedo_color = Color(0.360784, 1, 1, 1)
+albedo_texture = ExtResource("1_5i6qj")
+uv1_scale = Vector3(3, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k7d8o"]
+material = SubResource("StandardMaterial3D_s1s6i")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qqbw3"]
+size = Vector3(1.1, 1.05, 1.1)
+
+[node name="Tiles" type="Node3D"]
+
+[node name="brick" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.517028, 0, 0.488833)
+mesh = SubResource("BoxMesh_k7d8o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="brick"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="brick/StaticBody3D"]
+shape = SubResource("BoxShape3D_qqbw3")
